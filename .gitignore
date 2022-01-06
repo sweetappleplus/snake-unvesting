@@ -1,0 +1,15 @@
+
+.DS_Store
+.env
+
+node_modules/*
+.vscode/*
+build
+build/*
+.idea/*
+*.js
+dist
+
+.docker
+docker-compose.override.yml
+Crypto P2P specification.pdf
