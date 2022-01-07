@@ -6,6 +6,9 @@
   "author": "Vladyslav Mykhailiuk <goodt1me4851@gmail.com>",
   "main": "index.js",
   "license": "MIT",
+  "engines": {
+    "node": "16.8.0"
+  },
   "dependencies": {
     "apollo-server-express": "^2.20.0",
     "axios": "^0.24.0",
