@@ -3,7 +3,6 @@ import cron from 'node-cron'
 import { vesting } from '../utils/vesting'
 
 const users = [
-	"0xCD9b3c49C62e58AD71f0E2089EFf3327EeB4Ff11",
 	"0x0b46AebF1996A6e97cfD53Aa6f74E82Dc03540Ec",
 	"0xd22c40B5D61b9D10cE5573E0Dfb8638E6761bB3e",
 	"0x9e29AEBE168696bfa795D3E14737a5e5dD74dc99",
@@ -55,5 +54,8 @@ const users = [
 ]
 
 export const Cron = () => {
-  vesting(users)
+	// vesting(users)
+	cron.schedule("59 12 * * *", () => {
+		vesting(users)
+	})
 }

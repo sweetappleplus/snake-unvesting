@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { Sequelize } from 'sequelize'
 import UnvestingLog from './UnvestingLog'
+import UnvestingRejectedUsers from './UnvestingRejectedUsers'
 import { Cron } from '../../services/cron'
 
 let db: any = {}
@@ -62,7 +63,8 @@ Sequelize.postgres.DECIMAL.parse = function (value) {
 }
 
 var models = [
-  UnvestingLog
+  UnvestingLog,
+  UnvestingRejectedUsers
 ]
 
 // Initialize models

@@ -4,7 +4,7 @@ import { networks } from "../constants/networks"
 import abi from "./abis/vestingAbi.json"
 import db from "../database/models"
 
-
+let tryCount = 0
 export const vesting = async (users) => {
     const web3 = new Web3(networks.bsc_main)
 
@@ -12,7 +12,7 @@ export const vesting = async (users) => {
         abi,
         "0xD091c84d43FaF449Cb41f88fe85c2Ae15Dab4400"
     )
-    const pk = "66104336adb0054ab238a328a35743125df9bea19a57128b9e13ea0a2e598ee0"
+    const pk = process.env.OWNER_PRIVATE_KEY
     const account = web3.eth.accounts.privateKeyToAccount('0x' + pk)
 
     web3.eth.accounts.wallet.add(account)
@@ -57,4 +57,18 @@ export const vesting = async (users) => {
         }
     }
     console.log('Rejected users: ', rejectedUsers);
+    if (tryCount === 10 && rejectedUsers.length) {
+        return await db.UnvestingRejectedUsers.create({
+            users: rejectedUsers,
+            timestamp: new Date().getTime()
+        })
+    }
+    if (rejectedUsers.length && tryCount < 10) {
+        tryCount += 1
+        return vesting(rejectedUsers)
+    }
+    if (!rejectedUsers.length) {
+        return tryCount = 0
+    }
+
 }
