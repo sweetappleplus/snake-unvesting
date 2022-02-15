@@ -46,7 +46,7 @@ export const vesting = async (users) => {
                 const humanAvailableSum = toHumanNumber(userTotalVested) - toHumanNumber(userUnvested)
                 isBlocked = userUnderControl.controlSum > humanAvailableSum // 5_000_000 < 5_500_000
             }
-            console.log('user:', user, " = ", isAvailable, typeof isAvailable);
+            console.log('user:', user, " = ", isAvailable, `isBlocked: ${isBlocked}`);
             if (isAvailable !== '0' && !isBlocked) {
                 const res = await vestingContract.methods.unvestFor(user).send({
                     from: account.address,
