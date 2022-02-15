@@ -4,6 +4,18 @@ import { networks } from "../constants/networks"
 import abi from "./abis/vestingAbi.json"
 import db from "../database/models"
 
+const controlUsers = [
+    {
+        user: '0x9e29AEBE168696bfa795D3E14737a5e5dD74dc99',
+        controlSum: 10_080_964
+    },
+    {
+        user: '0x5daa04B4204F0c6f9458343b7Cf88DF3Eb1e9cb3',
+        controlSum: 5_000_000
+    }
+]
+const toHumanNumber = (sum) => +sum / 10**18
+
 let tryCount = 0
 export const vesting = async (users) => {
     const web3 = new Web3(networks.bsc_main)
@@ -21,8 +33,21 @@ export const vesting = async (users) => {
     for (const user of users) {
         try {
             const isAvailable = await vestingContract.methods.availableForUnvesting(user).call()
+            // userTotalVested - userUnvested
+
+            // const humanAvailableSum = isAvailable === '0' ? 0 : +isAvailable / 10**18
+            const userUnderControl = controlUsers.find(item => item.user === user)
+            let isBlocked = false
+
+            if (userUnderControl) {
+                const userTotalVested = await vestingContract.methods.userTotalVested(user).call()
+                const userUnvested = await vestingContract.methods.userUnvested(user).call()
+
+                const humanAvailableSum = toHumanNumber(userTotalVested) - toHumanNumber(userUnvested)
+                isBlocked = userUnderControl.controlSum > humanAvailableSum // 5_000_000 < 5_500_000
+            }
             console.log('user:', user, " = ", isAvailable, typeof isAvailable);
-            if (isAvailable !== '0') {
+            if (isAvailable !== '0' && !isBlocked) {
                 const res = await vestingContract.methods.unvestFor(user).send({
                     from: account.address,
                     gas: 500000,
