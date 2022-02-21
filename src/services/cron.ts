@@ -3,6 +3,7 @@ import cron from 'node-cron'
 import { vesting } from '../utils/vesting'
 
 const users = [
+	"0xDEd8387293cb0B391044D9E0f5Bd9E265Aa49960",
 	"0xd22c40B5D61b9D10cE5573E0Dfb8638E6761bB3e",
 	"0x9e29AEBE168696bfa795D3E14737a5e5dD74dc99",
 	"0x8edA6A044567c26e5464fCe8b1970Db3F866f34A",
